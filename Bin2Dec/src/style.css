@@ -1,10 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #2DD4BF;
+    --primary-light: #003731;
+    --primary-binary: #18313A;
+    --primary-binary-light: #B5D6D4;
+    --primary-button: #57F1DB;
+    --primary-button-light: #0D9488;
+    --primary-bg: #27313F;
+    --secondary: #8B5CF6;
+    --secondary-light: #3C0091;
+    --secondary-decimal: #1E1B47;
+    --secondary-decimal-light: #D8CFFF;
+    --tertiary: #D1D5DB;
+    --tertiary-border: #43474C;
+    --tertiary-border-light: #C3C7CD;
+    --tertiary-mode-light: #CED0D2;
+    --neutral: #1F2937;
+    --neutral-input: #121C2A;
+    --neutral-font-value: #555F6F;
+    --neutral-light: #DFE3E9;
+    --neutral-icon-light: #6D7888;
+    --neutral-input-light: #A2ACBE;
+}
+
 @media (prefers-color-scheme: dark) {
 }
 
-
+body {
+    font-family: "Poppins", sans-serif;
+}

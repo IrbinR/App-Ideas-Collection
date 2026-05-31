@@ -4,9 +4,16 @@
 </script>
 
 <template>
-    <HeadComponent/>
-    <MainComponent/>
+    <div class="app-container">
+        <HeadComponent/>
+        <MainComponent/>
+    </div>
 </template>
 
 <style scoped>
+    .app-container {
+        display: flex;
+        flex-direction: column;
+        min-height: 100dvh;
+    }
 </style>
