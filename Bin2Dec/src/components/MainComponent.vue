@@ -1,8 +1,43 @@
 <script setup lang="ts">
-    // import {computed} from 'vue';
-    import {useBinaryConverterStore} from '../store/BinaryConverter.ts'
+    import {ref} from 'vue'
+    import {useBinaryConverterStore} from '../store/BinaryConverter'
 
     const useBinaryConverter = useBinaryConverterStore();
+    const translate = ref<boolean>(false)
+    const inputValue = ref<number>();
+
+    const activeTranslate = () => {
+        translate.value = !translate.value
+    }
+
+    const eraser = () => {
+        inputValue.value = undefined;
+    }
+
+    const conversor = () => {
+        let value = inputValue.value ?? '';
+        if (value !== '') {
+            if (!translate.value) {
+                const binaryStr = value.toString();
+                let binaryLength = binaryStr.length;
+                const rpt = binaryStr.split('').reduce((acu, num) => {
+                    binaryLength--;
+                    return acu + parseInt(num)*2**binaryLength;
+                }, 0);
+                console.log(rpt);
+            } else {
+                let numberDecimal = Number(value);
+                const binario: Number[] = [];
+                while (numberDecimal !== 0) {
+                      binario.unshift(numberDecimal % 2);
+                      numberDecimal = Math.floor(numberDecimal / 2);
+                }
+                const rpt = binario.join('');
+                console.log(rpt);
+            }
+        }
+    }
+
     
 </script>
 
@@ -11,14 +46,14 @@
         <div class="convertidor">
             <div class="convertidor__modes">
                 <div class="convertidor__mode-info">
-                    <div class="convertidor__mode-type">BINARY</div>
-                    <svg class="convertidor__icon">
+                    <div :class="['convertidor__mode-type', {'convertidor-translate-binary': translate}]">BINARY</div>
+                    <svg :class="['convertidor__icon', {'convertidor-translate-icon': translate}]">
                         <use href="../assets/icons.svg#arrowRight"></use>
                     </svg>
-                    <div class="convertidor__mode-type">DECIMAL</div>
+                    <div :class="['convertidor__mode-type', {'convertidor-translate-decimal': translate}]">DECIMAL</div>
                 </div>
 
-                <div class="convertidor__mode-button">
+                <div class="convertidor__mode-button" @click="activeTranslate">
                     <svg class="convertidor__icon">
                         <use href="../assets/icons.svg#arrowMode"></use>
                     </svg>
@@ -29,8 +64,8 @@
             <div class="convertidor__input">
                 <label>Introducir binario</label>
                 <div class="convertidor__input-number">
-                    <input type="number" placeholder="0101101">
-                    <svg class="convertidor__icon">
+                    <input type="number" placeholder="0101101" v-model="inputValue" @input="conversor">
+                    <svg class="convertidor__icon" @click="eraser">
                         <use href="../assets/icons.svg#eraser"></use>
                     </svg>
                 </div>
@@ -156,6 +191,19 @@
         color: var(--primary);
     }
 
+    .convertidor__mode-info .convertidor__mode-type,
+    .convertidor__mode-info .convertidor__icon {
+        transition: transform 0.3s;
+    }
+
+    .convertidor-translate-binary {
+        transform: translate(7.7rem);
+    }
+
+    .convertidor-translate-decimal {
+        transform: translate(-7.7rem);
+    }
+
     .container-light .convertidor__mode-info .convertidor__mode-type:first-child {
         color: var(--primary-light);
     }
@@ -170,6 +218,12 @@
 
     .convertidor__mode-button {
         background-color: var(--primary-bg);
+    }
+
+    .convertidor__mode-button,
+    .convertidor__input-number .convertidor__icon,
+    .convertidor-wrapper-copy button {
+        cursor: pointer;
     }
 
     .container-light .convertidor__mode-button {
@@ -200,6 +254,10 @@
     .convertidor__icon {
         width: 1.3rem;
         height: 1.3rem;
+    }
+
+    .convertidor-translate-icon {
+        transform: translate(0.4rem);
     }
 
 
